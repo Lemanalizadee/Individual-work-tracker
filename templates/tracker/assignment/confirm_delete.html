@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | Work Tracker{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">{{ title }}</h1>
+<p>Are you sure you want to delete <strong>{{ object }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="d-flex gap-2">
+        <button class="btn btn-danger" type="submit">Delete</button>
+        <a class="btn btn-outline-secondary" href="{% url 'assignment_list' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

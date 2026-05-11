@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Courses | Work Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Courses</h1>
+    <a class="btn btn-primary" href="{% url 'course_add' %}">Add course</a>
+</div>
+
+{% if courses %}
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Name</th>
+            <th scope="col" class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.code }}</td>
+            <td>{{ course.name }}</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'course_edit' course.id %}">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'course_delete' course.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No courses added yet.</div>
+{% endif %}
+{% endblock %}

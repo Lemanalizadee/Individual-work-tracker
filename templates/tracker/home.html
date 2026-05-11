@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Work Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0">Dashboard</h1>
+    <span class="text-muted">Overview</span>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6 text-uppercase text-muted">Courses</h2>
+                <p class="display-6 mb-3">{{ course_count }}</p>
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'course_list' %}">View courses</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6 text-uppercase text-muted">Students</h2>
+                <p class="display-6 mb-3">{{ student_count }}</p>
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'student_list' %}">View students</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h6 text-uppercase text-muted">Assignments</h2>
+                <p class="display-6 mb-3">{{ assignment_count }}</p>
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'assignment_list' %}">View assignments</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

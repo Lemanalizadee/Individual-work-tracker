@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Assignments | Work Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Assignments</h1>
+    <a class="btn btn-primary" href="{% url 'assignment_add' %}">Add assignment</a>
+</div>
+
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-md-6 col-lg-4">
+        <label class="form-label" for="courseFilter">Filter by course</label>
+        <select class="form-select" id="courseFilter" name="course_id">
+            <option value="">All courses</option>
+            {% for course in courses %}
+            <option value="{{ course.id }}" {% if course.id|stringformat:"s" == selected_course_id %}selected{% endif %}>
+                {{ course.code }} - {{ course.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-auto">
+        <button class="btn btn-outline-primary" type="submit">Apply</button>
+        <a class="btn btn-outline-secondary" href="{% url 'assignment_list' %}">Reset</a>
+    </div>
+</form>
+
+{% if assignments %}
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th scope="col">Student</th>
+            <th scope="col">Course</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Deadline</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for assignment in assignments %}
+        <tr>
+            <td>{{ assignment.student.first_name }} {{ assignment.student.last_name }}</td>
+            <td>{{ assignment.course.code }}</td>
+            <td>{{ assignment.topic }}</td>
+            <td>
+                {% if assignment.deadline < today and not assignment.is_submitted %}
+                <span class="text-danger fw-semibold">{{ assignment.deadline }}</span>
+                {% else %}
+                {{ assignment.deadline }}
+                {% endif %}
+            </td>
+            <td>
+                {% if assignment.is_submitted %}
+                <span class="badge bg-success">Submitted</span>
+                {% else %}
+                <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'assignment_edit' assignment.id %}">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'assignment_delete' assignment.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No assignments added yet.</div>
+{% endif %}
+{% endblock %}
